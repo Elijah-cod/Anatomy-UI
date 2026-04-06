@@ -105,6 +105,32 @@ export function Example() {
 }
 ```
 
+### Tooltip
+
+Contract highlights:
+
+- **State**: opens on hover (after `openDelayMs`) and on focus (immediately)
+- **Delays**: closes after `closeDelayMs` on pointer leave / blur
+- **A11y**: content uses `role="tooltip"`, trigger uses `aria-describedby` while open
+- **Positioning**: fixed-positioned using `getBoundingClientRect()` with basic viewport collision flipping
+
+Example:
+
+```tsx
+import { Tooltip } from "anatomy-ui";
+
+export function Example() {
+  return (
+    <Tooltip.Root openDelayMs={300} closeDelayMs={200} placement="top">
+      <Tooltip.Trigger>Hover or focus</Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tooltip.Content className="tooltip">Helpful text</Tooltip.Content>
+      </Tooltip.Portal>
+    </Tooltip.Root>
+  );
+}
+```
+
 ## Tooling
 
 ### Testing (Vitest + RTL)
