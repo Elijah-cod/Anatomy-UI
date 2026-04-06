@@ -16,8 +16,8 @@ export function useControllableState<T>({
   const current = isControlled ? (value as T) : uncontrolled;
 
   const setValue = React.useCallback(
-    (next: T | ((prev: T) => T)) => {
-      const resolved = typeof next === "function" ? (next as any)(current) : next;
+    (next: React.SetStateAction<T>) => {
+      const resolved = typeof next === "function" ? (next as (prev: T) => T)(current) : next;
       if (!isControlled) setUncontrolled(resolved);
       onChange?.(resolved);
     },
