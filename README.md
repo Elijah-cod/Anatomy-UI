@@ -42,6 +42,69 @@ This repository currently ships a single library build:
 - **storybook**: run Storybook locally
 - **storybook:build**: build static Storybook
 
+## Primitives (Current)
+
+### Modal
+
+Contract highlights:
+
+- **Portal**: content is rendered under `document.body` via `Modal.Portal` by default
+- **A11y**: `role="dialog"`, `aria-modal="true"`, `aria-labelledby`, `aria-describedby`
+- **Keyboard**: Escape closes by default
+- **Focus**: initial focus moves into the dialog; Tab is **trapped**; focus returns to the trigger when closed
+
+Example:
+
+```tsx
+import { Modal } from "anatomy-ui";
+
+export function Example() {
+  return (
+    <Modal.Root>
+      <Modal.Trigger>Open</Modal.Trigger>
+
+      <Modal.Portal>
+        <Modal.Overlay className="overlay">
+          <Modal.Content className="content">
+            <Modal.Title>Dialog title</Modal.Title>
+            <Modal.Description>Dialog description</Modal.Description>
+            <button>First action</button>
+            <Modal.Close>Close</Modal.Close>
+          </Modal.Content>
+        </Modal.Overlay>
+      </Modal.Portal>
+    </Modal.Root>
+  );
+}
+```
+
+### Accordion
+
+Contract highlights:
+
+- **Modes**: `type="single"` (default) or `type="multiple"`
+- **A11y**: trigger uses `aria-expanded` + `aria-controls`, content uses `role="region"` + `aria-labelledby`
+- **Keyboard**: Enter/Space toggles; ArrowUp/ArrowDown move focus; Home/End jump
+
+Example:
+
+```tsx
+import { Accordion } from "anatomy-ui";
+
+export function Example() {
+  return (
+    <Accordion.Root type="single">
+      <Accordion.Item value="one">
+        <Accordion.Header>
+          <Accordion.Trigger>Section one</Accordion.Trigger>
+        </Accordion.Header>
+        <Accordion.Content>Panel one</Accordion.Content>
+      </Accordion.Item>
+    </Accordion.Root>
+  );
+}
+```
+
 ## Tooling
 
 ### Testing (Vitest + RTL)
