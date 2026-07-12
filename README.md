@@ -2,6 +2,8 @@
 
 Anatomy-UI is a **headless React UI foundation**: it ships **behavior, state, and accessibility** while leaving **styling to the consumer**.
 
+[Live demo](https://anatomy-ui.vercel.app) · [Repository](https://github.com/Elijah-cod/Anatomy-UI)
+
 ## Goals
 
 - **Headless philosophy**: no opinions about CSS, tokens, or visual design.
@@ -152,13 +154,15 @@ Storybook is used to:
 - Provide prop controls as a live playground
 - Document expected accessibility behavior
 
-## Roadmap (Primitives)
+## Implementation Status
 
-These primitives will be implemented with strong a11y and test coverage:
+The current library implements and tests:
 
 - **Modal**: portal + focus trap + dismissal policy
 - **Accordion**: single/multi open modes, roving focus for triggers
 - **Tooltip**: hover/focus state machine, positioning and viewport collision handling
+
+Before a stable package release, the remaining work is to document the complete public API, define browser support and versioning policy, and publish the library through a package registry.
 
 ## Contributing
 
@@ -179,4 +183,3 @@ npm test
 ```bash
 npm run storybook
 ```
-
